@@ -1,0 +1,801 @@
+/* ── _kit.css ── */
+/* NATURA range kit (5 Dec 2026). Shared by every section between the experience cards and the closing film.
+   Tokens come from main.css (:root): --sand --shell --dune --terra --clay --ember --terra-ink --ink --ink-soft --line
+   --olive --sea --sea-deep --sun --night --display (Boska) --text (Switzer) --gutter --max --header-h.
+   Rules: hairlines and type, no pill rows, no drop shadows (the pearl buttons' soft contact shadow is the one exception), no rounded floating media, no arrow glyphs.
+   One easing family. Photographs run flush to a screen or section edge and are never cropped through a person. */
+.nx{position:relative;isolation:isolate;--nx-ease:cubic-bezier(.165,.84,.44,1);--nx-pad:clamp(72px,12vh,148px)}
+.nx *{min-width:0}
+.nx-wrap{width:min(100% - 2*var(--gutter),var(--max));margin-inline:auto}
+.nx[data-theme="dark"]{color:var(--shell)}
+
+/* type */
+.nx-kicker{font:500 .72rem/1.2 var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--terra-ink);margin:0}
+.nx[data-theme="dark"] .nx-kicker{color:color-mix(in srgb,var(--shell) 78%,transparent)}
+.nx-h{font-family:var(--display);font-weight:300;font-size:clamp(2.5rem,5.6vw,5.4rem);line-height:.98;letter-spacing:-.022em;margin:0;text-wrap:balance}
+.nx-h em{font-style:italic;font-weight:300}
+.nx-sub{font-size:clamp(1rem,1.15vw,1.16rem);line-height:1.55;color:var(--ink-soft);max-width:44ch;text-wrap:pretty}
+.nx[data-theme="dark"] .nx-sub{color:color-mix(in srgb,var(--shell) 84%,transparent)}
+.nx-num{font:500 .74rem/1 var(--text);letter-spacing:.14em;font-variant-numeric:tabular-nums;color:var(--terra-ink)}
+
+/* a text link: the words and a hairline that redraws on hover or focus. Never an arrow. */
+.nx-link{position:relative;display:inline-flex;align-items:center;gap:.5em;min-height:44px;font:500 1rem/1.2 var(--text);color:inherit;
+  background:linear-gradient(currentColor,currentColor) 0 calc(50% + .78em)/100% 1px no-repeat;transition:background-size .5s var(--nx-ease)}
+.nx-link:hover,.nx-link:focus-visible{background-size:0 1px;background-position:100% calc(50% + .78em)}
+.nx-link svg{width:1.05em;height:1.05em;flex:none}
+
+/* buttons: the pearl (21st.dev reuno-ui "pearl-button", ported to CSS; Nico 27 Nov: a call to action is never a plain rectangle).
+   Range buttons only (.nx .btn); the header and the closing call to action keep theirs. Three inset lights, a dome of light and
+   a gloss line glaze the site's own colour: terracotta turns to a glazed pearl, black on hover; the light one is shell nacre.
+   Touch: the button nearest the middle of the screen takes the hover pose (_kit.js), so phones see the same light move. */
+.nx .btn{position:relative;isolation:isolate;overflow:hidden;border:0;
+  box-shadow:inset 0 .3rem .9rem rgba(255,255,255,.28),inset 0 -.1rem .3rem rgba(0,0,0,.45),inset 0 -.4rem .9rem rgba(255,255,255,.3),0 14px 26px -16px rgba(40,20,10,.55);
+  transition:transform .16s var(--nx-ease),background-color .35s ease,color .35s ease,box-shadow .35s ease}
+.nx .btn::before,.nx .btn::after{content:"";position:absolute;z-index:-1;pointer-events:none;transition:transform .45s var(--nx-ease),opacity .45s var(--nx-ease)}
+.nx .btn::before{left:-15%;right:-15%;bottom:25%;top:-100%;border-radius:50%;background:rgba(255,255,255,.12)}
+.nx .btn::after{left:6%;right:6%;top:12%;bottom:42%;border-radius:22px 22px 0 0;box-shadow:inset 0 10px 8px -10px rgba(255,255,255,.75);
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%)}
+.nx .btn:hover,.nx .btn.is-lit{box-shadow:inset 0 .3rem .5rem rgba(255,255,255,.4),inset 0 -.1rem .3rem rgba(0,0,0,.5),inset 0 -.4rem .9rem rgba(255,255,255,.55),0 18px 30px -16px rgba(40,20,10,.6)}
+.nx .btn:hover::before,.nx .btn.is-lit::before{transform:translateY(-6%)}
+.nx .btn:hover::after,.nx .btn.is-lit::after{opacity:.45;transform:translateY(6%)}
+.nx .btn:active{transform:translateY(2px) scale(.985)}
+.nx .btn--light{background:radial-gradient(120% 160% at 30% 0%,#fff 0%,var(--shell) 46%,color-mix(in srgb,var(--shell) 84%,#d8c8de) 100%) var(--shell);color:var(--ink);
+  box-shadow:inset 0 .3rem .9rem rgba(255,255,255,.9),inset 0 -.12rem .3rem rgba(90,60,40,.35),inset 0 -.45rem .9rem rgba(255,255,255,.7),0 14px 26px -16px rgba(0,0,0,.55)}
+.nx .btn--light:hover,.nx .btn--light.is-lit{box-shadow:inset 0 .3rem .5rem rgba(255,255,255,1),inset 0 -.12rem .3rem rgba(90,60,40,.42),inset 0 -.45rem .9rem rgba(255,255,255,.9),0 18px 30px -16px rgba(0,0,0,.6)}
+.nx .btn--light::before{background:rgba(255,255,255,.35)}
+
+/* hairlines draw from the left; words rise in masks; pictures settle while their frame opens. All finish at full contrast. */
+.nx-rule{display:block;height:1px;background:currentColor;opacity:.2;transform-origin:0 50%}
+.nx-js .nx-in .nx-rule,.nx-js .nx-in.nx-rule{transform:scaleX(0);transition:transform 1.1s var(--nx-ease)}
+.nx-js .nx-in.is-in .nx-rule,.nx-js .nx-in.is-in.nx-rule{transform:none}
+.nx-mask{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.nx-mask>span{display:block}
+.nx-js .nx-in .nx-mask>span{transform:translateY(105%);transition:transform 1s var(--nx-ease);transition-delay:calc(var(--i,0)*90ms)}
+.nx-js .nx-in.is-in .nx-mask>span{transform:none}
+.nx-js .nx-in .nx-rise{opacity:0;transform:translateY(18px);transition:opacity .8s var(--nx-ease),transform .9s var(--nx-ease);transition-delay:calc(var(--i,0)*80ms + 120ms)}
+.nx-js .nx-in.is-in .nx-rise{opacity:1;transform:none}
+.nx-frame{position:relative;overflow:hidden;background:var(--dune)}
+.nx-frame img,.nx-frame video{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+.nx-js .nx-in .nx-frame{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--nx-ease)}
+.nx-js .nx-in .nx-frame img{transform:scale(1.08);transition:transform 1.6s var(--nx-ease)}
+.nx-js .nx-in.is-in .nx-frame{clip-path:inset(0)}
+.nx-js .nx-in.is-in .nx-frame img{transform:none}
+
+/* a tall section whose stage stays on screen while the scroll drives it (native sticky: the same on phones) */
+.nx-pin{position:relative;height:var(--nx-run,300svh)}
+.nx-stage{position:sticky;top:0;height:100svh;overflow:hidden}
+
+/* figures count digit by digit as they enter (NX.roll; the ten digits are CSS content). Runs with Reduce Motion on too. */
+.nx-roll{display:inline-flex;font-variant-numeric:tabular-nums lining-nums}
+.nx-roll__d{display:inline-block;height:1em;line-height:1;overflow:hidden}
+.nx-roll__count{display:block;transform:translateY(calc(var(--from,0)*-1em));transition:transform 1.4s var(--nx-ease);transition-delay:calc(var(--i,0)*110ms)}
+.nx-roll.is-on .nx-roll__count{transform:translateY(calc(var(--to,0)*-1em))}
+.nx-roll__count::before{content:"0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";display:block;white-space:pre;line-height:1}
+
+.nx :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.nx .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* the site's floating pill (phones) slides away while a range button sits in its strip (_kit.js), as it does over the closing CTA */
+.wa-fab.show.nx-yield{transform:translateY(160%);visibility:hidden;transition:transform .6s var(--ease-out),visibility 0s .6s}
+
+/* Reduce Motion: reveals are simply there; scroll-driven stages keep following the finger. */
+@media (prefers-reduced-motion:reduce){
+  .nx-js .nx-in .nx-mask>span,.nx-js .nx-in .nx-rise,.nx-js .nx-in .nx-frame,.nx-js .nx-in .nx-frame img{transition:none;transform:none;opacity:1;clip-path:none}
+  .nx-js .nx-in .nx-rule,.nx-js .nx-in.nx-rule{transition:none;transform:none}
+  .nx-link,.nx .btn::before,.nx .btn::after{transition:none}
+  .wa-fab.show.nx-yield{opacity:0;transition:opacity .3s ease,visibility 0s .3s!important}
+}
+/* without JS everything is visible */
+html.no-js .nx-in .nx-mask>span,html.no-js .nx-in .nx-rise{transform:none;opacity:1}
+
+/* ── steps.css ── */
+/* steps (#how-it-works): a pinned doorway, then the message line.
+   21st.dev ports: daiwiikharihar__reveal-image-mask (the next picture opens from below inside the arch, tied to the scroll)
+   and danielpetho__text-rotate (each word of the sentence rolls letter by letter: old up and out, new up from below). */
+.nx-steps{background:var(--sand);color:var(--ink)}
+.nx-steps__pin{--nx-run:220svh}
+.nx-steps__grid{height:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);position:relative}
+/* the threshold the doorway stands on */
+.nx-steps__grid::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+
+.nx-steps__copy{grid-column:2/7;grid-row:1;align-self:center;padding-top:var(--header-h)}
+.nx-steps__h{margin-top:18px;max-width:13ch}
+.nx-steps__list{position:relative;margin-top:clamp(28px,6vh,64px);padding-left:30px;display:grid;gap:clamp(14px,2.6vh,28px);max-width:30rem}
+.nx-steps__rail{position:absolute;left:0;top:.3em;bottom:.3em;width:1px;background:var(--line)}
+.nx-steps__rail i{position:absolute;inset:0;background:var(--terra);transform-origin:50% 0;transform:scaleY(0)}
+.nx-steps__item{display:grid;grid-template-columns:2.6rem 1fr;align-items:baseline;opacity:.55;transition:opacity .5s var(--nx-ease)}
+.nx-steps__item.is-on{opacity:1}
+.nx-steps__item .nx-num{color:var(--ink)}
+.nx-steps__t{font:300 1.9rem/1.08 var(--display);letter-spacing:-.012em;margin:0;text-wrap:balance}
+.nx-steps__fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .5s var(--nx-ease)}
+.nx-steps__fold>p{overflow:hidden;margin:0;font-size:1rem;line-height:1.55;color:var(--ink-soft);max-width:36ch;text-wrap:pretty}
+.nx-steps__fold>p::before{content:"";display:block;height:10px}
+html:not(.no-js) .nx-steps__item:not(.is-on) .nx-steps__fold{grid-template-rows:0fr}
+.nx-steps__fold>p{transition:opacity .4s var(--nx-ease)}
+html:not(.no-js) .nx-steps__item:not(.is-on) .nx-steps__fold>p{opacity:0}
+.nx-steps__bar{display:none}
+
+/* the doorway: three pictures stacked; the next opens from below (clip-path) while the current drifts up */
+.nx-steps__arch{grid-column:7/12;grid-row:1;align-self:end;justify-self:center;position:relative;width:min(36vw,580px);height:calc(100svh - var(--header-h) - 3svh);
+  border-radius:999px 999px 0 0;overflow:hidden;isolation:isolate;transform:translateZ(0);background:var(--dune)}
+.nx-steps__pic{position:absolute;inset:0;overflow:hidden}
+.nx-steps__pic+.nx-steps__pic{clip-path:inset(100% 0 0 0)}
+.nx-steps__pic picture{display:block;width:100%;height:100%}
+.nx-steps__pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);transform-origin:50% 60%}
+
+/* tablet: the same split, a wider doorway that never turns into a slit */
+@media (min-width:760px) and (max-width:1099px){
+  .nx-steps__copy{grid-column:1/7;align-self:start;padding-top:calc(var(--header-h) + 6svh)}
+  .nx-steps__arch{grid-column:7/13;justify-self:end;width:52vw;height:min(calc(100svh - var(--header-h) - 3svh),90vw)}
+  .nx-steps__t{font-size:1.6rem}
+}
+
+/* phone: the doorway is the top block; under it the heading, the active step and a three-part hairline */
+@media (max-width:759px){
+  .nx-steps__grid{display:flex;flex-direction:column;justify-content:flex-start}
+  .nx-steps__grid::after{display:none}
+  .nx-steps__arch{order:-1;flex:none;width:100vw;margin-inline:calc(50% - 50vw);height:56svh;border-radius:50vw 50vw 0 0}
+  .nx-steps .nx-steps__say{padding-top:clamp(20px,3.6svh,36px)}
+  .nx-steps__copy{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(12px,2.4svh,24px) 0 76px}
+  .nx-steps__h{font-size:2rem;margin-top:10px;max-width:none}
+  .nx-steps__list{margin-top:clamp(12px,2.2svh,22px);padding-left:0;max-width:none}
+  .nx-steps__rail{display:none}
+  .nx-steps__item{grid-template-columns:2.2rem 1fr}
+  .nx-steps__t{font-size:1.45rem}
+  .nx-steps__fold>p{font-size:.94rem;line-height:1.5}
+  .nx-steps__fold>p::before{height:6px}
+  html:not(.no-js) .nx-steps__list{grid-template-areas:"a"}
+  html:not(.no-js) .nx-steps__item{grid-area:a;opacity:0;transform:translateY(8px);transition:opacity .45s var(--nx-ease),transform .45s var(--nx-ease)}
+  html:not(.no-js) .nx-steps__item.is-on{opacity:1;transform:none}
+  html:not(.no-js) .nx-steps__item:not(.is-on) .nx-steps__fold{grid-template-rows:1fr}
+  html:not(.no-js) .nx-steps__item:not(.is-on) .nx-steps__fold>p{opacity:1}
+  html:not(.no-js) .nx-steps__bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:clamp(12px,2.4svh,24px)}
+  .nx-steps__bar i{position:relative;height:1px;background:var(--line);overflow:hidden}
+  .nx-steps__bar b{position:absolute;inset:0;background:var(--terra);transform-origin:0 50%;transform:scaleX(0)}
+}
+@media (max-width:759px) and (max-height:640px){
+  .nx-steps__arch{height:46svh}
+  .nx-steps__h{font-size:1.75rem}
+  .nx-steps__t{font-size:1.3rem}
+  .nx-steps__fold>p{font-size:.9rem;line-height:1.45}
+}
+
+/* the message line */
+.nx-steps__say{padding-block:var(--nx-pad);text-align:center;display:flex;flex-direction:column;align-items:center}
+.nx-steps__from{font:500 .72rem/1.2 var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--terra-ink)}
+.nx-steps__q{margin-top:14px;font:italic 300 clamp(1.25rem,1.9vw,1.7rem)/1.25 var(--display);color:var(--ink-soft)}
+.nx-steps__sentence{margin-top:clamp(18px,3vh,30px);max-width:22ch;font:300 clamp(1.7rem,3.4vw,3rem)/1.32 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.nx-steps__word{display:inline-block;min-width:44px;text-align:center;padding:.2em .04em .16em;margin:-.2em 0 -.16em;font-style:italic;color:var(--terra-ink);
+  background:linear-gradient(currentColor,currentColor) 0 calc(100% - .14em)/100% 1px no-repeat;transition:background-size .45s var(--nx-ease);touch-action:manipulation}
+.nx-steps__word:hover,.nx-steps__word.is-pose{background-size:40% 1px}
+.nx-steps__w{display:inline-grid;vertical-align:bottom;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.nx-steps__wi{grid-area:1/1;white-space:pre}
+.nx-steps__wi>span{display:inline-block;transition:transform .32s var(--nx-ease),opacity .32s var(--nx-ease);transition-delay:calc(var(--c,0)*12ms)}
+.nx-steps__wi.is-enter>span{transform:translateY(100%);opacity:0;transition:none}
+.nx-steps__wi.is-leave>span{transform:translateY(-110%);opacity:0}
+.nx-steps__hint{margin-top:14px;font-size:.86rem;color:var(--ink-soft)}
+.nx-steps__act{margin-top:clamp(26px,4vh,40px);display:flex;flex-direction:column;align-items:center;gap:14px}
+.nx-steps__note{display:flex;align-items:center;gap:.55em;max-width:44ch;text-wrap:balance;font-size:.86rem;line-height:1.45;color:var(--ink-soft)}
+.nx-steps__note svg{display:none;width:18px;height:18px;flex:none;fill:none;stroke:var(--terra);stroke-width:1.3;stroke-dasharray:1;stroke-dashoffset:1}
+.nx-steps__note.is-done svg{display:block;animation:nx-steps-check .6s var(--nx-ease) .1s forwards}
+.nx-steps__note.is-done{color:var(--ink)}
+@keyframes nx-steps-check{to{stroke-dashoffset:0}}
+.nx-steps__guide{font:500 .7rem/1.2 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* without scripts: no pin, every step open, the first picture in the doorway */
+html.no-js .nx-steps__pin{height:auto}
+html.no-js .nx-steps__stage{position:relative;height:auto;min-height:100svh;padding-bottom:0}
+html.no-js .nx-steps__item{opacity:1}
+html.no-js .nx-steps__grid{min-height:100svh}
+
+@media (prefers-reduced-motion:reduce){
+  .nx-steps__wi>span{transition:none}
+  .nx-steps__note.is-done svg{animation:none;stroke-dashoffset:0}
+  html:not(.no-js) .nx-steps__item{transform:none!important}
+}
+
+/* ── menu.css ── */
+/* menu (#menu): a type index beside a photograph that changes with the group.
+   21st.dev mechanics ported to plain CSS/JS: designali-in__accordion-01-1 (one row open, height through grid rows 0fr -> 1fr,
+   content fading in after it), larsen66__expand-on-hover (the pointed row leans out and its line fills; the picture follows it).
+   Tokens only from main.css. Hairlines and type; no cards, chips, pills or arrows. */
+.nx-menu{background:var(--shell);color:var(--ink);padding:var(--nx-pad) 0 calc(var(--nx-pad) * .8)}
+.nx-menu__top,.nx-menu__main{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px)}
+.nx-menu__head,.nx-menu__list{grid-column:2 / 8}
+.nx-menu__head .nx-kicker{margin-bottom:clamp(14px,2.4vh,24px)}
+.nx-menu__head .nx-sub{margin:clamp(16px,2.6vh,26px) 0 0;max-width:46ch}
+
+/* group label: number, name, a hairline that draws, count; the group's note beneath */
+.nx-menu__group{margin-top:clamp(52px,8vh,96px)}
+.nx-menu__label{display:grid;grid-template-columns:auto auto minmax(24px,1fr) auto;align-items:center;column-gap:14px;margin:0 0 4px;font:inherit}
+.nx-menu__label .nx-num{color:var(--ink-soft)}
+.nx-menu__line{height:1px;background:var(--ink);opacity:.22;transform-origin:0 50%}
+.nx-menu__count{font:500 .74rem/1 var(--text);letter-spacing:.14em;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+.nx-menu__note{grid-column:2 / -1;margin-top:8px;font:italic 300 1.02rem/1.35 var(--display);color:var(--ink-soft)}
+.nx-js .nx-menu__label.nx-in .nx-menu__line{transform:scaleX(0);transition:transform 1.1s var(--nx-ease) .15s}
+.nx-js .nx-menu__label.nx-in.is-in .nx-menu__line{transform:none}
+
+/* a row: name left, its line right; the hairline under it fills with ink on hover, focus, touch pose or open */
+.nx-menu__rh{margin:0;font:inherit}
+.nx-menu__btn{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);column-gap:clamp(18px,2vw,32px);align-items:baseline;
+  width:100%;min-height:56px;padding:clamp(18px,2.4vh,24px) 0 clamp(16px,2.2vh,22px);border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.nx-menu__btn::before,.nx-menu__btn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink)}
+.nx-menu__btn::before{opacity:.16}
+.nx-menu__btn::after{transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--nx-ease)}
+.nx-menu__name{display:block;font-family:var(--display);font-weight:300;font-size:clamp(1.5rem,2.3vw,2.2rem);line-height:1.06;letter-spacing:-.015em;
+  text-wrap:balance;transition:transform .45s var(--nx-ease)}
+.nx-menu__one{display:block;max-width:34ch;font-size:.97rem;line-height:1.45;color:var(--ink-soft);text-wrap:pretty}
+.nx-menu__btn:hover .nx-menu__name,.nx-menu__btn:focus-visible .nx-menu__name,.nx-menu__row.is-near .nx-menu__name{transform:translateX(10px)}
+.nx-menu__btn:hover::after,.nx-menu__btn:focus-visible::after,.nx-menu__row.is-near .nx-menu__btn::after,.nx-menu__row.is-open .nx-menu__btn::after{transform:none}
+.nx-menu__row.is-open .nx-menu__name{font-style:italic}
+.nx-menu__btn:focus-visible{outline-offset:-2px}
+
+/* the opened row (open by default without JS) */
+.nx-menu__panel{display:grid;grid-template-rows:1fr;transition:grid-template-rows .42s var(--nx-ease)}
+.nx-menu__inner{min-height:0;overflow:hidden}
+.js .nx-menu__row:not(.is-open) .nx-menu__panel{grid-template-rows:0fr}
+.js .nx-menu__row:not(.is-open) .nx-menu__inner{visibility:hidden;transition:visibility 0s .42s}
+.nx-menu__body{display:grid;grid-template-columns:minmax(0,1fr);row-gap:16px;padding:clamp(18px,2.6vh,26px) 0 clamp(26px,4vh,40px);
+  transition:opacity .4s var(--nx-ease) .08s,transform .5s var(--nx-ease) .08s}
+.js .nx-menu__row:not(.is-open) .nx-menu__body{opacity:0;transform:translateY(8px);transition-delay:0s}
+.nx-menu__tag{margin:0}
+.nx-menu__facts{margin:0;display:grid;row-gap:6px}
+.nx-menu__facts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);column-gap:16px;align-items:baseline}
+.nx-menu__facts dt{font:500 .7rem/1.4 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.nx-menu__facts dd{margin:0;font-size:.98rem;line-height:1.5}
+.nx-menu__text{margin:4px 0 0;max-width:52ch;font-family:var(--display);font-weight:300;font-size:clamp(1.12rem,1.35vw,1.3rem);line-height:1.45;text-wrap:pretty}
+.js .nx-menu__rest{display:none}
+.js .nx-menu__row.is-more .nx-menu__rest{display:inline}
+.nx-menu__more{justify-self:start;margin-top:-6px;padding:0;border:0;background-color:transparent;cursor:pointer;color:var(--ink-soft);font-size:.92rem}
+html.no-js .nx-menu__more{display:none}
+.nx-menu__links{display:flex;flex-wrap:wrap;gap:4px 30px;margin:2px 0 0}
+.nx-menu__links .nx-link{font-size:.95rem}
+
+/* the photograph stage: sticky, on the right screen edge, each picture at its own ratio (never cropped) */
+.nx-menu__stage{position:absolute;top:0;right:0;bottom:0;width:40vw;pointer-events:none}
+.nx-menu__pin{position:sticky;top:0;height:100vh;height:100svh}
+.nx-menu__fig{position:absolute;right:0;top:50%;margin:0;width:min(38vw,calc(78svh * var(--ar)));aspect-ratio:var(--ar);translate:0 -50%;
+  overflow:hidden;background:var(--dune);opacity:0;clip-path:inset(0 0 0 100%)}
+.nx-menu__fig picture{display:block;width:100%;height:100%}
+.nx-menu__fig img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+.nx-menu__fig.is-on{z-index:2;opacity:1;clip-path:inset(0);transition:clip-path .5s var(--nx-ease)}
+.nx-menu__fig.is-on img{transform:none;transition:transform .6s var(--nx-ease)}
+.nx-menu__fig.was-on{z-index:1;opacity:0;clip-path:inset(0);transition:opacity .5s var(--nx-ease)}
+.nx-menu__fig.was-on img{transform:none}
+/* first arrival: the picture wipes in when the stage is reached (scripts only) */
+.nx-js .nx-menu__stage:not(.is-in) .nx-menu__fig.is-on{clip-path:inset(0 0 0 100%)}
+.nx-js .nx-menu__stage:not(.is-in) .nx-menu__fig.is-on img{transform:scale(1.04)}
+.nx-menu__cap{position:absolute;right:var(--gutter);bottom:max(18px,3.4svh);margin:0;display:flex;align-items:baseline;gap:14px;
+  font:500 .72rem/1.2 var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.nx-menu__cap .nx-num{color:var(--terra-ink)}
+.nx-menu__capl{display:inline-block}
+.nx-menu__cap.is-swap .nx-menu__capl,.nx-menu__cap.is-swap [data-nxm-n]{opacity:0;transform:translateY(6px)}
+.nx-menu__capl,[data-nxm-n]{display:inline-block;transition:opacity .3s var(--nx-ease),transform .3s var(--nx-ease)}
+
+/* under 900 px: the stage is a band stuck to the top of the screen; rows scroll under it */
+@media (max-width:899px){
+  .nx-menu{padding-top:clamp(64px,10vh,96px)}
+  .nx-menu__top,.nx-menu__main{display:block}
+  .nx-menu__head .nx-sub{font-size:1rem}
+  .nx-menu__stage{position:sticky;z-index:3;top:0;right:auto;bottom:auto;width:100%;height:42vh;height:42svh;margin-top:clamp(32px,5vh,48px)}
+  .nx-menu__pin{position:relative;height:100%;overflow:hidden;background:var(--dune)}
+  .nx-menu__fig{inset:0;width:100%;height:100%;aspect-ratio:auto;translate:none}
+  .nx-menu__fig img{object-position:var(--pm,50% 50%)}
+  .nx-menu__cap{display:none}
+  .nx-menu__group{margin-top:clamp(36px,6vh,56px)}
+  .nx-menu__group:first-child{margin-top:clamp(28px,4vh,40px)}
+  .nx-menu__btn{grid-template-columns:minmax(0,1fr);row-gap:6px;padding:16px 0 15px}
+  .nx-menu__name{font-size:clamp(1.45rem,3.4vw,2rem);line-height:1.12}
+  .nx-menu__one{font-size:.93rem}
+  .nx-menu__facts div{grid-template-columns:6.4em minmax(0,1fr);column-gap:12px}
+  .nx-menu__text{font-size:1.1rem}
+  .nx-menu a,.nx-menu button{scroll-margin-top:calc(42svh + 16px)}
+}
+@media (max-width:479px){
+  .nx-menu__facts{row-gap:10px}
+  .nx-menu__facts div{grid-template-columns:minmax(0,1fr);row-gap:2px}
+}
+@media (min-width:600px) and (max-width:899px){
+  .nx-menu__fig img{object-position:var(--pt,50% 50%)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .nx-menu__fig.is-on{clip-path:inset(0);transition:opacity .3s ease}
+  .nx-menu__fig.is-on img,.nx-menu__fig img{transform:none;transition:none}
+  .nx-menu__fig.was-on{transition:opacity .3s ease}
+  .nx-js .nx-menu__stage:not(.is-in) .nx-menu__fig.is-on{clip-path:inset(0)}
+  .nx-menu__panel{transition:none}
+  .js .nx-menu__row:not(.is-open) .nx-menu__inner{transition:none}
+  .nx-menu__body{transition:opacity .3s ease}
+  .js .nx-menu__row:not(.is-open) .nx-menu__body{transform:none}
+  .nx-js .nx-menu__label.nx-in .nx-menu__line{transform:none;transition:none}
+}
+
+/* ── manifesto.css ── */
+/* manifesto + figures (5 Dec 2026).
+   21st.dev / React Bits "ScrollReveal" (the word-by-word light, as the old manifesto) and 21st.dev 20459 "number ticker"
+   (the figures, here through the kit's digit roll). Ported as plain CSS/JS. */
+
+/* the night manifesto: the photograph is the section, one screen tall, so the moon and Janine are always seen at once.
+   Nico, 12 Dec 2026: "you don't want to cut her or the moon... you cannot see both at the same time... I'm talking about the computer."
+   Computers: the whole picture at screen height, centred; where the screen is wider than the picture, its sides fade into the
+   picture's own edge colours (measured on dusk-2000: sky #646767 to #747474, rocks and sea #3b4646 to #41494b), so no edge shows.
+   Phones: one screen tall, cover, moon and woman both kept (unchanged, see the media query). */
+.nx-manifesto{background:linear-gradient(180deg,#646767 0%,#747474 30%,#6d6e6e 58%,#3b4646 70%,#41494b 100%);height:100vh;height:100svh;min-height:560px;overflow:hidden;overflow:clip}
+.nx-manifesto__photo{position:absolute;top:0;bottom:0;left:50%;height:100%;aspect-ratio:2000/1710;transform:translateX(-50%);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.nx-manifesto__photo picture{position:absolute;inset:0}
+.nx-manifesto__photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+/* a soft night over the sky only, so the shell words read at 4.5:1 or more (measured on the photograph, see REPORT.md) */
+.nx-manifesto__shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 4%,color-mix(in srgb,var(--night) 36%,transparent) 22%,color-mix(in srgb,var(--night) 36%,transparent) 60%,transparent 74%)}
+.nx-manifesto__body{position:absolute;left:0;right:0;top:22%;bottom:38%;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding-inline:var(--gutter);text-align:center;gap:clamp(18px,2.6vh,30px)}
+.nx-manifesto .nx-manifesto__kicker{display:flex;align-items:center;gap:14px;color:var(--shell)}
+.nx-manifesto__text{margin:0}
+.nx-manifesto__text p{margin:0 auto;max-width:20ch;font-family:var(--display);font-weight:300;font-size:clamp(1.9rem,min(3.6vw,6.2vh),3.5rem);line-height:1.1;
+  letter-spacing:-.02em;color:var(--shell);text-wrap:balance}
+.nx-manifesto__text em{font-style:italic;font-weight:300}
+.nx-manifesto__w{transition:opacity .3s linear}
+.nx-manifesto__by{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;font-size:.92rem;line-height:1.4;color:var(--shell)}
+.nx-manifesto__by strong{font-weight:500;color:var(--shell)}
+.nx-manifesto__rule{display:block;width:34px;height:1px;background:currentColor;opacity:.6}
+
+@media (max-width:760px){
+  .nx-manifesto{aspect-ratio:auto;height:100vh;height:100svh;min-height:520px}
+  .nx-manifesto__photo{left:0;right:0;transform:none;aspect-ratio:auto;-webkit-mask:none;mask:none}
+  .nx-manifesto__photo img{--pos:52% 50%}
+  .nx-manifesto__shade{background:linear-gradient(180deg,color-mix(in srgb,var(--night) 18%,transparent) 0%,color-mix(in srgb,var(--night) 40%,transparent) 12%,color-mix(in srgb,var(--night) 38%,transparent) 58%,transparent 70%)}
+  .nx-manifesto__body{top:calc(var(--header-h) + 5%);bottom:40%}
+  .nx-manifesto__by{flex-direction:column;gap:2px}
+  .nx-manifesto__rule{margin-bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){.nx-manifesto__w{transition:none}}
+
+/* the figures: one row split by vertical hairlines (2 by 2 on phones). No boxes. */
+.nx-figures{background:var(--sand);padding-block:clamp(64px,11vh,128px)}
+.nx-figures__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.nx-figures__item{padding:6px clamp(14px,2vw,32px) 6px;border-left:1px solid var(--line)}
+.nx-figures__item:first-child{border-left:0;padding-left:0}
+.nx-figures__n{display:flex;align-items:flex-start;margin:0;font-family:var(--display);font-weight:300;font-size:clamp(3rem,6vw,5.5rem);line-height:1;
+  letter-spacing:-.03em;font-variant-numeric:tabular-nums lining-nums;color:var(--ink)}
+.nx-figures__s{margin-left:.04em;font-size:.62em;font-style:italic;color:var(--terra)}
+.nx-figures__l{margin:14px 0 0;font-size:.98rem;line-height:1.35;color:var(--ink-soft);max-width:22ch}
+@media (max-width:760px){
+  .nx-figures__list{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
+  .nx-figures__item{padding:4px 0 4px 16px}
+  .nx-figures__item:nth-child(odd){border-left:0;padding-left:0}
+  .nx-figures__item:nth-child(n+3){padding-top:30px;border-top:1px solid var(--line)}
+}
+
+/* ── band.css ── */
+/* band (5 Dec 2026): faithful port of the ARUBA see-through band, 21st.dev 25493 (see-through lettering zoom), with the
+   19 Nov letter-U fix. Same run length as live: 260svh on desktop, 240svh under 1000 px. Pins with native sticky. */
+.nx-band{background:var(--sand)}
+.js .nx-band{height:260vh;height:260svh}
+.nx-band__stage{position:relative;height:100vh;height:100svh;overflow:hidden;overflow:clip;background:var(--sand)}
+.js .nx-band__stage{position:sticky;top:0}
+.nx-band__photo{position:absolute;inset:0;transform:scale(var(--ps,1))}
+.nx-band__photo picture{position:absolute;inset:0}
+.nx-band__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 62%}
+.nx-band__cover{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none}
+.no-js .nx-band__cover{display:none}
+/* the caption: a line of type after a hairline (no pill, Nico's rule). Ink while sand is behind it, shell once the photograph
+   is (band.js reads that from the cover's own geometry). */
+.nx-band__chip{position:absolute;left:var(--gutter);bottom:max(clamp(20px,4vh,40px),calc(env(safe-area-inset-bottom) + 12px));z-index:2;margin:0;
+  display:flex;align-items:center;gap:14px;max-width:calc(100% - 2*var(--gutter));
+  font:italic 300 clamp(1.1rem,1.5vw,1.45rem)/1.25 var(--display);letter-spacing:-.005em;color:var(--ink);transition:color .45s ease}
+.nx-band__chip::before{content:"";flex:none;width:34px;height:1px;background:currentColor;opacity:.7}
+.nx-band.is-photo .nx-band__chip,.no-js .nx-band__chip{color:var(--shell)}
+/* a soft shade under the caption's corner, only where the photograph shows, so shell type always reads */
+.nx-band__photo::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to top,rgba(20,14,10,.42),rgba(20,14,10,0));pointer-events:none}
+@media (prefers-reduced-motion:reduce){.nx-band__chip{transition:none}}
+@media (max-width:999px){.js .nx-band{height:240vh;height:240svh}}
+@media (max-width:640px){.nx-band__chip{top:calc(var(--header-h) + 12px);bottom:auto}.nx-band__photo::after{inset:0 0 auto 0;background:linear-gradient(to bottom,rgba(20,14,10,.42),rgba(20,14,10,0))}}
+
+/* ── partner.css ── */
+/* partner (#radisson-blu). 21st.dev: no component is named for this section in the brief; house split with a parallax frame
+   (the kit's nx-frame wipe) and a text-ring seal turned by the scroll. Olive ground, shell type, hairlines only. */
+.nx-partner{background:var(--olive);color:var(--shell);overflow-x:clip}
+.nx-partner__grid{position:relative;display:grid;grid-template-columns:46vw minmax(0,1fr);min-height:92svh}
+.nx-partner__photo{grid-column:1;grid-row:1;position:relative;margin:0}
+.nx-partner__frame{position:absolute;inset:0;background:color-mix(in srgb,var(--ink) 30%,var(--olive))}
+.nx-partner__pan{position:absolute;left:0;right:0;top:-8%;height:108%;will-change:transform}
+.nx-partner__pan picture{display:block;width:100%;height:100%}
+
+/* the seal: a ring of text on the seam, upper third */
+.nx-partner__seal{position:absolute;z-index:2;left:46vw;top:24%;width:148px;aspect-ratio:1;transform:translate(-50%,-50%);color:var(--shell);pointer-events:none}
+.nx-partner__seal svg{display:block;width:100%;height:100%;overflow:visible}
+.nx-partner__ring text{font:500 13.5px var(--text);text-transform:uppercase;fill:currentColor}
+.nx-partner__seal circle{fill:none;stroke:currentColor;stroke-width:1;opacity:.55;vector-effect:non-scaling-stroke}
+.nx-partner__year{font:300 italic 40px var(--display);fill:currentColor}
+
+.nx-partner__body{grid-column:2;grid-row:1;align-self:center;padding:clamp(72px,11vh,128px) var(--gutter) clamp(64px,10vh,120px) clamp(56px,7.4vw,132px);max-width:48rem}
+.nx-partner__h{font-size:clamp(2.5rem,4.3vw,4.1rem);margin:.42em 0 .5em;max-width:15ch}
+.nx-partner .nx-sub{max-width:36ch}
+
+/* the booking code: label above, the code itself is the button */
+.nx-partner__code{margin-top:clamp(22px,3.4vh,34px)}
+.nx-partner__label{margin:0;font:500 .72rem/1.2 var(--text);letter-spacing:.18em;text-transform:uppercase;color:color-mix(in srgb,var(--shell) 82%,transparent);min-height:1.2em}
+.nx-partner__label [data-done]{display:inline-flex;align-items:center;gap:.6em;color:var(--shell)}
+.nx-partner__label [data-done][hidden]{display:none}
+.nx-partner__label svg{width:14px;height:14px;clip-path:inset(0 100% 0 0);transition:clip-path .5s var(--nx-ease)}
+.nx-partner__label.is-copied svg{clip-path:inset(0)}
+.nx-partner__copy{display:inline-flex;align-items:baseline;gap:22px;min-height:56px;margin:4px 0 0 -2px;padding:0 2px;border:0;background:none;color:inherit;cursor:pointer;font:inherit}
+.nx-partner__lnatur{font:300 3.2rem/1.1 var(--display);letter-spacing:.08em}
+.nx-partner__hint{font:500 .9rem/1.2 var(--text);padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .5s var(--nx-ease)}
+.nx-partner__copy:hover .nx-partner__hint,.nx-partner__copy:focus-visible .nx-partner__hint{background-size:0 1px;background-position:100% 100%}
+.nx-partner__copy:active .nx-partner__lnatur{opacity:.7}
+
+.nx-partner__actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px;margin-top:clamp(18px,3vh,28px)}
+.nx-partner__rule{margin:clamp(24px,3.6vh,36px) 0 clamp(16px,2.6vh,22px);max-width:36rem;opacity:.3}
+.nx-partner__more{margin:0;max-width:54ch;font-size:.95rem;line-height:1.6;color:color-mix(in srgb,var(--shell) 90%,transparent)}
+.nx-partner__note{margin:.9em 0 0;max-width:62ch;font-size:.86rem;line-height:1.55;color:color-mix(in srgb,var(--shell) 84%,transparent)}
+.nx-partner__meta{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;margin-top:10px;font-size:.86rem}
+.nx-partner__meta address{font-style:normal;color:color-mix(in srgb,var(--shell) 84%,transparent);padding:10px 0}
+.nx-partner__meta .nx-link{font-size:.86rem}
+
+/* phones and narrow tablets: photograph first, full width, the seal over its lower right corner, the words below */
+@media (max-width:899.98px){
+  .nx-partner__grid{grid-template-columns:minmax(0,1fr);min-height:0}
+  .nx-partner__photo{aspect-ratio:4/5;max-height:88svh;width:100%}
+  .nx-partner__seal{position:relative;grid-column:1;grid-row:1;left:auto;top:auto;align-self:end;justify-self:end;width:96px;margin:0 var(--gutter) -48px 0;transform:none}
+  .nx-partner__ring text{font-size:14px}
+  .nx-partner__year{font-size:44px}
+  .nx-partner__body{grid-column:1;grid-row:2;padding:clamp(64px,10vh,96px) var(--gutter) clamp(72px,12vh,120px);max-width:40rem}
+  .nx-partner__h{font-size:clamp(2.3rem,9.4vw,3.4rem)}
+  .nx-partner__lnatur{font-size:clamp(2.4rem,11vw,3.2rem)}
+}
+@media (prefers-reduced-motion:reduce){
+  .nx-partner__label svg,.nx-partner__hint{transition:none}
+}
+
+/* ── about.css ── */
+/* about (#janine). 21st.dev: no component is named for this section in the brief; the portrait uses the kit's frame wipe
+   (the reveal-image-mask mechanics already ported in _kit.css) plus a scroll parallax inside the frame. */
+.nx-about{background:var(--shell);color:var(--ink);padding-bottom:var(--nx-pad);overflow:hidden}
+
+/* the portrait: flush to both screen edges and the section top */
+.nx-about__top{position:relative}
+.nx-about__frame{width:100%;aspect-ratio:4/5;max-height:88svh;--pos:6% 34%}
+.nx-about__pan{position:absolute;left:0;right:0;top:-6%;height:112%;will-change:transform}
+.nx-about__pan picture{height:100%}
+
+/* heading: under the picture on phones, in the sky on the right from 900 px */
+.nx-about__head{padding:clamp(40px,9vw,64px) var(--gutter) 0}
+.nx-about__head .nx-kicker{margin-bottom:clamp(14px,1.6vw,22px)}
+.nx-about__head .nx-h{color:var(--ink);font-size:clamp(2.5rem,11vw,4rem)}
+
+/* body */
+.nx-about__body{padding-top:var(--nx-pad)}
+.nx-about__quote{text-align:center;margin:0}
+.nx-about__quote p{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(1.8rem,3.4vw,3.2rem);line-height:1.14;
+  letter-spacing:-.012em;color:var(--terra);max-width:24ch;margin:0 auto;text-wrap:balance}
+.nx-about__quote footer{margin-top:clamp(22px,3vh,32px);font:500 .72rem/1.2 var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.nx-about__quote footer .nx-rule{width:48px;margin:0 auto 18px;opacity:.35}
+
+.nx-about__story{margin-top:clamp(64px,10vh,120px);display:grid}
+.nx-about__col p{padding-top:clamp(18px,2vw,26px);font-size:1.02rem;line-height:1.62;color:var(--ink-soft);max-width:36ch;text-wrap:pretty}
+.nx-about__col--lead p{color:var(--ink)}
+.nx-about__more .nx-about__col{padding-top:32px}
+.nx-about__toggle{justify-self:start;margin-top:10px}
+
+/* phones: paragraph 1 shows, the other two unfold (only when the script runs; without it everything is open) */
+.nx-js .nx-about__more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--nx-ease)}
+.nx-js .nx-about__more>div{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .42s}
+.nx-js .nx-about__more.is-open{grid-template-rows:1fr}
+.nx-js .nx-about__more.is-open>div{visibility:visible;transition:none}
+html.no-js .nx-about__toggle{display:none}
+
+/* credentials: one hairline list, entering in turn */
+.nx-about__creds{margin-top:clamp(64px,10vh,120px)}
+.nx-about__creds ul{list-style:none;margin:clamp(18px,2.4vw,28px) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(16px,2vw,32px)}
+.nx-about__creds li{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:clamp(12px,1.4vw,20px);align-items:baseline;padding:20px 0 24px}
+.nx-about__creds li .nx-rule{position:absolute;left:0;right:0;top:0}
+.nx-js .nx-about__creds.nx-in li .nx-rule{transition-delay:calc(var(--i,0)*90ms)}
+.nx-about__cred{font-family:var(--display);font-weight:300;font-size:clamp(1.15rem,1.8vw,1.6rem);line-height:1.18;letter-spacing:-.01em}
+
+@media (max-width:599px){
+  .nx-about__creds li{grid-template-columns:1fr;row-gap:10px;padding:16px 0 20px}
+}
+
+@media (min-width:900px){
+  .nx-about__frame{aspect-ratio:auto;height:min(56.25vw,88svh);max-height:none;--pos:30% 0%}
+  .nx-about__head{position:absolute;left:60%;right:var(--gutter);top:max(13%,calc(var(--header-h) + 18px));padding:0}
+  .nx-about__head .nx-h{font-size:clamp(2.6rem,5.6vw,5.4rem)}
+  .nx-about__story{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(16px,2vw,32px)}
+  .nx-about__more .nx-about__col{padding-top:0}
+  .nx-js .nx-about__more,.nx-about__more,.nx-about__more>div,.nx-js .nx-about__more>div{display:contents}
+  .nx-js .nx-about__more>div{visibility:visible}
+  .nx-about__toggle{display:none}
+}
+@media (min-width:1200px){
+  .nx-about__creds ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  .nx-js .nx-about__more,.nx-js .nx-about__more>div{transition:none}
+  /* the kit's Reduce Motion reset sets every rule to opacity 1 (full ink); keep hairlines hairline */
+  .nx-js .nx-about .nx-in .nx-rule{opacity:.2}
+  .nx-js .nx-about .nx-about__quote footer .nx-rule{opacity:.35}
+}
+.nx-about .nw{white-space:nowrap}
+
+/* ── purpose.css ── */
+/* purpose (#companies). 21st.dev: no component is named for this section in the brief; house sticky photograph panel (the kit's
+   nx-frame wipe, a scroll-linked drift inside the frame) beside hairline rows entering in turn. Terracotta ground, shell type. */
+.nx-purpose{background:var(--terra);color:var(--shell);display:grid;grid-template-columns:minmax(0,1fr) 44vw;min-height:100svh;overflow-x:clip}
+.nx-purpose__panel{grid-column:2;grid-row:1;position:relative}
+.nx-purpose__frame{position:sticky;top:0;height:100svh;background:color-mix(in srgb,var(--ink) 30%,var(--terra))}
+.nx-purpose__pan{position:absolute;left:0;right:0;top:0;height:120%;will-change:transform}
+.nx-purpose__pan picture{display:block;width:100%;height:100%}
+
+.nx-purpose__body{grid-column:1;grid-row:1;padding:var(--nx-pad) clamp(40px,6vw,112px) var(--nx-pad) var(--gutter)}
+.nx-purpose__h{margin:.42em 0 .5em;max-width:11ch}
+.nx-purpose .nx-sub{max-width:40ch}
+.nx-purpose__more{margin:1em 0 0;max-width:48ch;font-size:.93rem;line-height:1.6;color:color-mix(in srgb,var(--shell) 86%,transparent)}
+.nx-purpose__actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 30px;margin-top:clamp(28px,4.4vh,44px)}
+.nx-purpose__side{margin-top:clamp(56px,9vh,96px);max-width:40rem}
+
+.nx-purpose__list{list-style:none;margin:0;padding:0}
+.nx-purpose__list::after{content:"";display:block;height:1px;background:currentColor;opacity:.24}
+.nx-purpose__list li{position:relative;display:grid;grid-template-columns:3.2em minmax(0,1fr);column-gap:8px;row-gap:6px;padding:clamp(20px,3vh,30px) 0}
+.nx-purpose__list .nx-rule{position:absolute;left:0;right:0;top:0;opacity:.24}
+.nx-js .nx-purpose__side .nx-rule{transition-delay:calc(var(--i,0)*80ms)}
+.nx-purpose__n{grid-row:1;grid-column:1;align-self:center;color:color-mix(in srgb,var(--shell) 78%,transparent)}
+.nx-purpose__name{grid-row:1;grid-column:2;font:300 1.6rem/1.15 var(--display);letter-spacing:-.01em}
+.nx-purpose__note{grid-row:2;grid-column:2;font-size:.9rem;line-height:1.45;color:color-mix(in srgb,var(--shell) 84%,transparent)}
+.nx-js .nx-purpose__side .nx-rise{transition-delay:calc(var(--i,0)*80ms + 120ms)}
+
+/* phones and narrow tablets: the photograph pins at the top, whole (4:5), and keeps its drift; the words slide up over it on
+   the terracotta ground, the touch twin of the desktop's sticky panel. Block layout, because a sticky grid item only sticks
+   inside its own grid cell. */
+@media (max-width:899.98px){
+  .nx-purpose{display:block;min-height:0}
+  .nx-purpose__panel{position:sticky;top:0;z-index:0;height:min(88svh,125vw)}
+  .nx-purpose__frame{position:relative;top:auto;height:100%;width:100%}
+  .nx-purpose__body{position:relative;z-index:1;background:var(--terra);padding:clamp(56px,9vh,88px) var(--gutter) var(--nx-pad)}
+  .nx-purpose__h{font-size:clamp(2.4rem,10vw,3.6rem)}
+  .nx-purpose__name{font-size:1.45rem}
+}
+
+/* ── moments.css ── */
+/* moments (#moments): a pinned focus reel on --night.
+   21st.dev ports: dhxwhy__product-rail-gallery (pieces rest turned a little away on a rail and turn to face the viewer when
+   they reach the front: here the neighbours sit scaled, dimmed and turned a few degrees, the centred photograph faces you)
+   and dev.yadhakim__elegant-carousel (the caption cross-fades with a short rise in one cell, a progress hairline, the
+   rolling slide number). The page scroll is the only driver; no timers, no arrows, no dots. */
+.nx-moments{background:var(--night);color:var(--shell)}
+.nx-moments__pin{--nx-run:300svh}
+.nx-moments__stage{display:grid;grid-template-rows:auto 1fr auto;padding:calc(var(--header-h) + 2svh) 0 3.4svh}
+
+/* head: kicker and a small h2 on one line, the rolling counter on the right */
+.nx-moments__head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:1.6svh}
+.nx-moments__title{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:1.4rem;row-gap:.35rem}
+.nx-moments__h{font-family:var(--display);font-weight:300;font-size:2rem;line-height:1;letter-spacing:-.015em;margin:0}
+.nx-moments__count{margin:0;display:flex;align-items:baseline;font:500 .78rem/1 var(--text);letter-spacing:.14em;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--shell) 70%,transparent);white-space:nowrap}
+.nx-moments__digits{display:inline-flex;font:300 2rem/1 var(--display);letter-spacing:0;color:var(--shell);font-variant-numeric:tabular-nums lining-nums;margin-right:.45rem}
+.nx-moments__d{display:inline-block;height:1em;line-height:1;overflow:hidden}
+.nx-moments__c{display:flex;flex-direction:column;transform:translateY(calc(var(--v,0)*-1em));transition:transform .5s var(--nx-ease)}
+.nx-moments__c>span{height:1em;line-height:1}
+
+/* the track: each slide 60svh tall at the photograph's own ratio; the first one is centred by CSS alone */
+.nx-moments__view{position:relative;display:flex;align-items:center;touch-action:pan-y;outline:none}
+.nx-moments__view:focus-visible{outline:2px solid var(--shell);outline-offset:-6px}
+.nx-moments__track{position:relative;display:flex;align-items:center;gap:3.2vw;margin:0;list-style:none;
+  padding:0 calc(50vw - 30svh*var(--ar0));transform:translate3d(var(--tx,0px),0,0);will-change:transform}
+.nx-moments__slide{flex:none;width:min(calc(60svh*var(--ar)),calc(100vw - 2*var(--gutter)));height:auto;aspect-ratio:var(--ar);margin:0;
+  transform:perspective(1600px) scale(.9);opacity:.34;transform-origin:50% 50%}
+.nx-moments__slide.is-on{transform:none;opacity:1}
+.nx-moments__btn{display:block;width:100%;height:100%;padding:0;margin:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nx-moments__slide.is-on .nx-moments__btn{cursor:default}
+.nx-moments__btn:focus-visible{outline:2px solid var(--shell);outline-offset:4px}
+.nx-moments__btn picture{display:block;width:100%;height:100%}
+.nx-moments__btn img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 50%;user-select:none;-webkit-user-drag:none}
+.nx-moments__view.is-drag .nx-moments__btn{cursor:grabbing}
+
+/* under the track: the focused photograph's line and tag, all ten in one cell */
+.nx-moments__rail{padding-top:2.4svh}
+.nx-moments__caps{display:grid;text-align:center}
+.nx-moments__cap{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .42s var(--nx-ease),transform .5s var(--nx-ease),visibility 0s linear .42s}
+.nx-moments__cap.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .5s var(--nx-ease) .08s,transform .55s var(--nx-ease) .08s,visibility 0s}
+.nx-moments__line{display:block;max-width:30ch;margin:0 auto;font:italic 300 clamp(1.4rem,2.4vw,2.2rem)/1.16 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.nx-moments__tag{display:block;margin-top:.9rem;font:500 .72rem/1.3 var(--text);letter-spacing:.18em;text-transform:uppercase;color:color-mix(in srgb,var(--shell) 72%,transparent)}
+.nx-moments__meta{display:flex;align-items:center;gap:20px;margin-top:2.2svh}
+.nx-moments__prog{position:relative;flex:1;height:1px;background:color-mix(in srgb,var(--shell) 18%,transparent);overflow:hidden}
+.nx-moments__prog i{position:absolute;inset:0;background:color-mix(in srgb,var(--shell) 72%,transparent);transform-origin:0 50%;transform:scaleX(var(--mp,0))}
+.nx-moments__hint{margin:0;font:400 .78rem/1.3 var(--text);color:color-mix(in srgb,var(--shell) 70%,transparent);white-space:nowrap}
+.nx-moments__hint--touch{display:none}
+@media (hover:none){.nx-moments__hint--mouse{display:none}.nx-moments__hint--touch{display:inline}}
+
+/* closing line: the Instagram source */
+.nx-moments__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:24px;row-gap:4px;padding:8px 0 clamp(56px,9vh,104px)}
+.nx-moments__foot .nx-rule{flex:0 0 100%;margin-bottom:14px;opacity:.22}
+.nx-moments__foot p{margin:0;font-size:.95rem;line-height:1.5;color:color-mix(in srgb,var(--shell) 80%,transparent);max-width:60ch}
+
+/* phones: one photograph fills the width at rest, contained and centred; no peek */
+@media (max-width:699.98px){
+  .nx-moments__stage{padding:calc(var(--header-h) + 10px) 0 max(16px,2.4svh)}
+  .nx-moments__head{padding-bottom:10px}
+  .nx-moments__title{flex-direction:column;align-items:flex-start;row-gap:.45rem}
+  .nx-moments__h{font-size:1.65rem}
+  .nx-moments__digits{font-size:1.65rem}
+  .nx-moments__track{gap:0;padding:0}
+  .nx-moments__slide{width:100vw;height:min(125vw,58svh);aspect-ratio:auto}
+  .nx-moments__rail{padding-top:14px}
+  .nx-moments__line{font-size:1.4rem}
+  .nx-moments__tag{margin-top:.6rem}
+  .nx-moments__meta{margin-top:12px}
+  .nx-moments__hint{white-space:normal}
+}
+@media (max-width:359.98px){
+  .nx-moments__line{font-size:1.22rem}
+  .nx-moments__tag{font-size:.66rem;letter-spacing:.14em}
+}
+/* the site's floating WhatsApp button (52 px, 16 px from the bottom, phones up to 640 px) must never cover the caption */
+@media (max-width:640px){
+  .nx-moments__stage{padding-bottom:calc(max(16px,env(safe-area-inset-bottom)) + 64px)}
+}
+@media (max-width:699.98px) and (max-height:620px){
+  .nx-moments__title .nx-kicker{display:none}
+  .nx-moments__slide{height:min(125vw,50svh)}
+  .nx-moments__meta{display:none}
+}
+
+/* Reduce Motion: the reel still follows the scroll; the caption only fades, the number changes at once */
+@media (prefers-reduced-motion:reduce){
+  .nx-moments__cap,.nx-moments__cap.is-on{transform:none}
+  .nx-moments__c{transition:none}
+}
+
+/* without scripts: a native sideways scroller, no pin, every photograph at full light, every line listed */
+html.no-js .nx-moments__pin{height:auto}
+html.no-js .nx-moments__stage{position:static;height:auto;overflow:visible;display:block}
+html.no-js .nx-moments__view{overflow-x:auto;scroll-snap-type:x mandatory;touch-action:auto}
+html.no-js .nx-moments__track{transform:none;padding:0 var(--gutter)}
+html.no-js .nx-moments__slide{transform:none;opacity:1;scroll-snap-align:center}
+html.no-js .nx-moments__count,html.no-js .nx-moments__meta{display:none}
+html.no-js .nx-moments__caps{display:block;text-align:left;columns:2 280px;column-gap:32px;padding-bottom:32px}
+html.no-js .nx-moments__cap{opacity:1;visibility:visible;transform:none;break-inside:avoid;margin-bottom:1.2rem}
+html.no-js .nx-moments__line{margin:0;font-size:1.2rem}
+@media (max-width:699.98px){html.no-js .nx-moments__track{padding:0}html.no-js .nx-moments__stage{padding-bottom:0}}
+
+/* ── concierge.css ── */
+/* concierge (#questions, light on --sand): a working guide beside the photograph janine-sea. A greeting types itself in, the composer
+   is the feature, answers stream in word by word with cards for the experiences they name, one WhatsApp button is always there.
+   21st.dev mechanics ported: danielpetho__text-rotate (each streamed word rises out of its own line; the placeholder rotates through
+   example questions) and designali-in__accordion-01-1 (the "All answers" drawer opens on grid rows 0fr to 1fr). Hairlines and type. */
+.nx-concierge{background:var(--sand);color:var(--ink)}
+.nxc__photo{position:relative;overflow:hidden;background:var(--dune);height:62svh;min-height:300px}
+.nxc__photo picture{position:absolute;inset:0;display:block}
+.nxc__photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:60% 22%;transform-origin:60% 22%}
+.nxc{padding:clamp(48px,8vh,88px) var(--gutter) var(--nx-pad)}
+.nxc__in-wrap{width:100%;max-width:640px}
+@media (min-width:900px){
+  .nx-concierge{display:grid;grid-template-columns:42vw minmax(0,1fr);min-height:100svh}
+  .nxc__photo{height:auto;min-height:100svh;overflow:clip} /* clip, not hidden: hidden would make it a scroller and stop the sticky picture */
+  /* the picture rides along at screen height, so a long answer never stretches it past its file */
+  .nxc__photo picture{position:sticky;inset:auto;top:0;height:100svh}
+  .nxc__photo img{object-position:62% 30%;transform-origin:62% 30%}
+  .nxc{display:flex;align-items:center;padding:var(--nx-pad) var(--gutter) var(--nx-pad) clamp(40px,5.5vw,104px)}
+}
+
+.nxc__h{margin-top:.42em;font-size:clamp(2.5rem,4.6vw,4.6rem)}
+/* the greeting: a ghost holds its height, the typed copy sits on top (no layout shift); without JS the ghost simply shows */
+.nxc__hi{position:relative;margin:1.1em 0 0;max-width:34ch;font:300 italic clamp(1.3rem,1.75vw,1.65rem)/1.38 var(--display);letter-spacing:-.005em;color:var(--ink)}
+.nxc__hit{position:absolute;inset:0;display:none}
+.nx-concierge.is-typing .nxc__hig{visibility:hidden}
+.nx-concierge.is-typing .nxc__hit{display:block}
+.nx-concierge.is-caret .nxc__hit::after{content:"";display:inline-block;width:1px;height:.95em;margin-left:3px;vertical-align:-.12em;background:var(--terra)}
+
+/* the composer: one input on a hairline; the line turns full ink on focus and breathes while an answer is on its way */
+.nxc__ask{margin-top:clamp(30px,5vh,52px)}
+.nxc__field{position:relative;display:flex;align-items:center;gap:1rem}
+.nxc__in{flex:1;min-width:0;min-height:58px;padding:.35rem 0;border:0;border-radius:0;background:transparent;color:var(--ink);
+  font:300 1.5rem/1.3 var(--display);letter-spacing:-.005em;-webkit-appearance:none;appearance:none}
+.nxc__in::placeholder{color:var(--ink-soft);opacity:1}
+.nxc__in:focus,.nxc__in:focus-visible{outline:none}
+.nxc__ph{position:absolute;left:0;right:5.5rem;top:50%;transform:translateY(-50%);display:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  font:300 1.5rem/1.3 var(--display);letter-spacing:-.005em;color:var(--ink-soft);pointer-events:none;transition:opacity .4s var(--nx-ease),transform .4s var(--nx-ease)}
+.nxc__field.has-ph .nxc__ph{display:block}
+.nxc__field.has-ph .nxc__in::placeholder{color:transparent}
+.nxc__field.has-v .nxc__ph{opacity:0}
+.nxc__ph.is-out{opacity:0;transform:translateY(-90%)}
+.nxc__go{flex:none;min-width:44px;justify-content:center;border:0;padding:0 .1em;background-color:transparent;cursor:pointer;color:var(--ink)}
+.nxc__line{position:relative;display:block;height:1px;background:color-mix(in srgb,var(--ink) 30%,transparent);transition:background-color .4s var(--nx-ease)}
+.nxc__field:focus-within+.nxc__line{background:var(--ink)}
+.nxc__wait{position:absolute;inset:-.5px 0;background:var(--terra);transform:scaleX(0);opacity:0}
+.nx-concierge.is-wait .nxc__wait{animation:nxc-breathe .6s var(--nx-ease) infinite alternate}
+@keyframes nxc-breathe{from{transform:scaleX(.12);opacity:.35}to{transform:scaleX(1);opacity:1}}
+
+/* the one WhatsApp button, always there, and the drawer link */
+.nxc__acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:22px}
+.nxc__allb{border:0;padding:0;background-color:transparent;cursor:pointer;color:var(--ink);display:none}
+html.js .nxc__allb{display:inline-flex}
+
+/* the answer: question as kicker, words streamed in, at most two cards */
+.nxc__out{display:grid;gap:1rem}
+.nxc__out:not(.is-on)>*{display:none}
+.nxc__out.is-on{padding-top:clamp(30px,4.6vh,46px)}
+.nxc__q{color:var(--terra-ink)}
+.nxc__a{margin:0;max-width:60ch;font:400 1.18rem/1.55 var(--text);color:var(--ink);text-wrap:pretty;min-height:1.55em}
+.nxc__nt{display:block;margin-bottom:.35em;font:300 italic clamp(1.6rem,2.4vw,2rem)/1.15 var(--display);letter-spacing:-.01em}
+.nxc__w{display:inline-block;white-space:pre-wrap}
+.nx-concierge.is-stream .nxc__w.is-new{animation:nxc-word .42s var(--nx-ease) both}
+@keyframes nxc-word{from{opacity:0;transform:translateY(.45em)}to{opacity:1;transform:none}}
+.nxc__cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:.6rem}
+.nxc__cards[hidden]{display:none}
+.nxc__card{display:grid;align-content:start;gap:.5rem;padding-top:1rem;border-top:1px solid var(--line)}
+.nxc__card:first-child{border-top-color:var(--terra)}
+.nxc__cn{margin:0;font:300 clamp(1.45rem,2vw,1.8rem)/1.1 var(--display);letter-spacing:-.01em}
+.nxc__co{margin:0;font-size:.92rem;line-height:1.45;color:var(--ink-soft)}
+.nxc__ca{display:flex;flex-wrap:wrap;column-gap:1.1rem;margin:0}
+.nxc__show{border:0;padding:0;background-color:transparent;cursor:pointer;color:var(--ink)}
+.nx-concierge.is-stream .nxc__card{animation:nxc-word .5s var(--nx-ease) both}
+.nxc__card+.nxc__card{animation-delay:90ms}
+
+/* every answer stays in the page: open without JS, a drawer with it */
+.nxc__allp{display:grid;grid-template-rows:1fr}
+.nxc__alli{overflow:hidden}
+html.js .nxc__allp{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s var(--nx-ease),visibility 0s linear .5s}
+html.js .nxc__allp.is-open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .5s var(--nx-ease),visibility 0s}
+.nxc__item{padding:1.3rem 0;border-bottom:1px solid var(--line)}
+.nxc__item:first-child{margin-top:1.6rem;border-top:1px solid var(--line)}
+.nxc__item h3{margin:0 0 .45rem;font:300 1.35rem/1.2 var(--display);letter-spacing:-.005em}
+.nxc__item p{margin:0;font-size:1rem;line-height:1.6;color:var(--ink-soft);max-width:62ch}
+
+@media (max-width:520px){
+  .nxc__in,.nxc__ph{font-size:1.28rem}
+  .nxc__a{font-size:1.1rem}
+  .nxc__cn{font-size:1.18rem}
+}
+@media (max-width:359px){.nxc__cards{grid-template-columns:minmax(0,1fr)}}
+/* Reduce Motion: nothing slides or grows; the guide still lives by fading (the wait line pulses, words and cards fade in, the
+   example questions crossfade) */
+@media (prefers-reduced-motion:reduce){
+  .nx-concierge.is-wait .nxc__wait{animation:nxc-pulse .8s ease-in-out infinite alternate;transform:none}
+  .nx-concierge.is-stream .nxc__w.is-new,.nx-concierge.is-stream .nxc__card{animation-name:nxc-fade}
+  .nxc__ph{transition:opacity .4s ease}
+  .nxc__ph.is-out{transform:translateY(-50%)}
+  .nxc__line,html.js .nxc__allp,html.js .nxc__allp.is-open{transition:none}
+}
+@keyframes nxc-pulse{from{opacity:.25}to{opacity:.9}}
+@keyframes nxc-fade{from{opacity:0}to{opacity:1}}
+@media (max-width:520px){
+  .nxc__wa{width:100%;max-width:100%;white-space:normal;text-align:center;padding-inline:1.1em;font-size:.95rem}
+}
+/* tablets (a wide band): the band shows the top of the picture so her face and hands both stay in */
+@media (min-width:521px) and (max-width:899px){.nxc__photo img{object-position:60% 6%;transform-origin:60% 6%}}
+
+
+/* the guide's presence: a living aura (Nico, 12 Dec 2026: "make it look extremely natural... Maybe make it look like an aura...
+   Not leaves"; "Something that she would like"). Drawn in concierge.js (aura block): soft fields of the site's sun, ember, clay,
+   sea and olive around a warm light that breathes ten seconds in and out, leans toward the visitor, swirls while the guide thinks
+   and glows with the words of each answer. No edge, no picture; the canvas spreads past its box so the light fades into the sand. */
+.nxc__aura{position:relative;width:clamp(104px,10vw,150px);aspect-ratio:1;margin:0 0 clamp(10px,2vh,22px);pointer-events:none}
+/* max-width:none: the site's img,canvas{max-width:100%} squeezed the wider canvas into an oval smudge (13 Dec, seen on phone) */
+.nxc__aura canvas{position:absolute;inset:-30%;width:160%;height:160%;max-width:none;display:block}
+
+/* the guide's WhatsApp button: 21st.dev "Pearl Button" by reuno-ui (~/ASSET_LIBRARY/components/21st/reuno-ui__pearl-button), ported
+   to CSS in her terracotta with warm ink shadows instead of black. Nico, 12 Dec 2026: "liquid glass or the glass button... Just all of
+   them. They need to use 21st.dev a lot more." Pearl skin: inset light top and bottom, a soft dome of light, a gloss band that slides
+   on hover; the label sits above the gloss. */
+.nx-concierge .nxc__wa{position:relative;overflow:hidden;border:0;border-radius:999px;background:var(--terra);color:var(--shell);
+  box-shadow:inset 0 .3rem .9rem rgba(255,255,255,.3),inset 0 -.1rem .3rem rgba(0,0,0,.55),inset 0 -.4rem .9rem rgba(255,255,255,.4),
+    0 1.4rem 1.6rem -1rem rgba(42,32,26,.45),0 .5rem .7rem -.45rem rgba(42,32,26,.55);
+  transition:box-shadow .25s ease,transform .25s ease}
+.nx-concierge .nxc__wa>*{position:relative;z-index:1}
+.nx-concierge .nxc__wa::before,.nx-concierge .nxc__wa::after{content:"";position:absolute;pointer-events:none;transition:transform .3s ease,opacity .3s ease}
+.nx-concierge .nxc__wa::before{left:-15%;right:-15%;bottom:25%;top:-100%;border-radius:50%;background:rgba(255,255,255,.12)}
+.nx-concierge .nxc__wa::after{left:6%;right:6%;top:12%;bottom:40%;border-radius:22px 22px 0 0;box-shadow:inset 0 10px 8px -10px rgba(255,255,255,.8);
+  background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(0,0,0,0) 50%)}
+@media (hover:hover) and (pointer:fine){
+  .nx-concierge .nxc__wa:hover{background:var(--terra);box-shadow:inset 0 .3rem .5rem rgba(255,255,255,.4),inset 0 -.1rem .3rem rgba(0,0,0,.6),
+    inset 0 -.4rem .9rem rgba(255,255,255,.6),0 1.6rem 1.8rem -1rem rgba(42,32,26,.5),0 .5rem .7rem -.45rem rgba(42,32,26,.6)}
+  .nx-concierge .nxc__wa:hover::before{transform:translateY(-5%)}
+  .nx-concierge .nxc__wa:hover::after{opacity:.4;transform:translateY(5%)}
+}
+.nx-concierge .nxc__wa:active{transform:translateY(3px);box-shadow:inset 0 .3rem .5rem rgba(255,255,255,.5),inset 0 -.1rem .3rem rgba(0,0,0,.7),
+  inset 0 -.4rem .9rem rgba(255,255,255,.35),0 .8rem 1rem -.8rem rgba(42,32,26,.5)}
+@media (prefers-reduced-motion:reduce){.nx-concierge .nxc__wa,.nx-concierge .nxc__wa::before,.nx-concierge .nxc__wa::after{transition:none}}
+
+.nx-moments__pin{--nx-run:240svh}

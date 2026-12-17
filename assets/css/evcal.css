@@ -1,0 +1,51 @@
+/* NATURA events, the calendar (16 Dec 2026). Site tokens from main.css; cards echo the arch of the brand. */
+.cal{background:var(--sand);color:var(--ink);padding-block:clamp(80px,12vw,180px)}
+.cal-head{max-width:52rem;margin-bottom:clamp(48px,7vw,110px)}
+.cal-head .lead{margin-top:20px;max-width:34ch}
+.cal-nav ul{list-style:none;margin:36px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.cal-nav a{display:inline-block;padding:10px 18px;border-radius:999px;border:1px solid color-mix(in oklab,var(--ink) 18%,transparent);font-size:.9rem;color:var(--ink);text-decoration:none;transition:background .4s var(--ease-out),color .4s var(--ease-out),border-color .4s}
+.cal-nav a:hover{background:var(--ink);color:var(--sand);border-color:var(--ink)}
+.cal-ev{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,110px);align-items:center;padding-block:clamp(48px,7vw,110px);border-top:1px solid color-mix(in oklab,var(--ink) 12%,transparent);scroll-margin-top:calc(var(--header-h) + 12px)}
+.cal-ev--flip .cal-cover{order:2}
+.cal-cover{position:relative;margin:0;aspect-ratio:4/5;border-radius:999px 999px var(--radius) var(--radius);overflow:hidden;background:var(--dune);box-shadow:0 40px 80px -50px rgba(40,25,15,.55)}
+.cal-cover picture,.cal-cover img{display:block;width:100%;height:100%}
+.cal-cover img{object-fit:cover;object-position:var(--pos,50% 50%);transform:scale(1.06);transition:transform 1.6s var(--ease-out)}
+.cal-ev.is-in .cal-cover img,.cal-ev:hover .cal-cover img{transform:scale(1)}
+.cal-cover figcaption{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:end;padding:22px 26px;color:#fff;background:linear-gradient(transparent,rgba(20,12,6,.5));font-size:.78rem;letter-spacing:.22em;text-transform:uppercase}
+.cal-n{font-family:var(--display);font-size:clamp(2.4rem,4vw,3.6rem);letter-spacing:0;line-height:1;text-transform:none}
+.cal-word{font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--terra);margin:0 0 14px}
+.cal-name{margin:0}
+.cal-line{font-size:clamp(1.05rem,1.3vw,1.2rem);line-height:1.55;color:var(--ink-soft);max-width:36ch;margin:18px 0 30px}
+.cal-facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px clamp(24px,3vw,48px);margin:0 0 30px}
+.cal-facts dt,.cal-k{font-size:.68rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 6px}
+.cal-facts dd{margin:0;font-size:1rem}
+.cal-price{font-family:var(--display);font-size:1.45rem!important;line-height:1.1}
+.cal-seats{display:flex;gap:3px;margin-top:8px}
+.cal-seats s{width:6px;height:6px;border-radius:50%;background:var(--terra);opacity:.85}
+.cal-ev.is-in .cal-seats s{animation:calSeat .6s var(--ease-out) both}
+.cal-seats s:nth-child(n){animation-delay:calc(var(--i,0) * 40ms)}
+@keyframes calSeat{from{transform:scale(0);opacity:0}}
+.cal-when{margin-bottom:30px}
+.cal-dates{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.cal-dates li{display:flex;flex-direction:column;align-items:center;min-width:74px;padding:12px 14px;border-radius:18px;background:color-mix(in oklab,#fff 55%,var(--sand));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--ink) 9%,transparent)}
+.cal-dates time{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-soft);text-align:center}
+.cal-dates b{display:block;font-family:var(--display);font-weight:400;font-size:1.9rem;letter-spacing:0;color:var(--ink);line-height:1.05}
+.cal-dates span{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-top:4px}
+.cal-when__none{margin:0}
+.cal-inc{margin-bottom:34px}
+.cal-items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px;max-width:46rem}
+.cal-it figure{margin:0}
+.cal-it picture{display:block;aspect-ratio:1;border-radius:20px;overflow:hidden;background:var(--dune)}
+.cal-it img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s var(--ease-out)}
+.cal-it:hover img{transform:scale(1.06)}
+.cal-it figcaption{font-size:.82rem;margin-top:8px;color:var(--ink-soft);text-align:center}
+.cal-note{margin-top:clamp(40px,6vw,80px);font-size:.9rem;color:var(--ink-soft);max-width:44ch}
+@media (max-width:760px){
+ .cal-ev{grid-template-columns:1fr;gap:28px}
+ .cal-ev--flip .cal-cover{order:0}
+ .cal-facts{grid-template-columns:1fr 1fr}
+ .cal-facts div:last-child{grid-column:1/-1}
+ .cal-items{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);scrollbar-width:none}
+ .cal-it{flex:0 0 34vw;scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){.cal-cover img{transform:none;transition:none}.cal-ev .cal-seats s{animation:none}}
