@@ -10,3 +10,7 @@
 /* events page */
 .pk-hero p:not(.pk-cta), .cal-head p, .cal-item__line + p, .cal-items figcaption, .cal-kicker, [class*="__kicker"], .eyebrow { display: none !important; }
 .pk-day__p, .pk-gift__p, .cal-intro, .cal-head > p { display: none !important; }
+/* Nico 17 Dec (footer screenshot): icons centred in their circles */
+.footer__contact a { position: relative; display: flex !important; align-items: center; justify-content: center; line-height: 0 !important; padding: 0 !important; }
+.footer__contact a::before { display: block; flex: none; margin: 0 !important; }
+.footer__contact a > * { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
