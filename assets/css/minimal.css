@@ -1,0 +1,41 @@
+/* Nico 17 Dec: "Remove all the noise. Everything that is letters need to have visuals… extremely minimalistic… I don't like how long they are." */
+.marquee,
+.xp__head .lead, .card__text, .card .chips, .card__thumbs figcaption,
+.tl__text p, .menu__head .lead,
+.nx-purpose .nx-sub, .nx-purpose__actions a[href^="/experiences/"],
+.nx-about__story, .nx-about__toggle, .nx-about__more,
+.begin__lead, .footer__about > p, .site-footer nav { display: none !important; }
+/* the mission photo was 1.17 screens tall: one calm screen, the woman whole */
+.nx-manifesto { min-height: 0 !important; height: min(78svh, 760px) !important; }
+.nx-manifesto__photo, .nx-manifesto__photo picture, .nx-manifesto__photo img { height: 100% !important; }
+.nx-manifesto__photo img { width: 100% !important; object-fit: cover; object-position: 50% 62%; }
+/* the Aruba band: shorter scroll */
+.band { height: 150svh !important; min-height: 0 !important; }
+/* sections breathe less */
+.xp, .steps, .menu, .begin { padding-block: clamp(56px, 8vw, 104px) !important; }
+.nx-about__body { padding-bottom: clamp(40px, 6vw, 80px) !important; }
+/* companies: every line gets its picture */
+.nx-purpose__list li { display: grid !important; grid-template-columns: 28px 56px 1fr; column-gap: 20px; align-items: center; padding-block: 14px !important; min-height: 0 !important; }
+.nx-purpose__list li > .nx-rule { grid-column: 1 / -1; }
+.nx-purpose__pic { grid-column: 2; grid-row: 2; width: 56px; aspect-ratio: 4/5; border-radius: 999px 999px 10px 10px; overflow: hidden; }
+.nx-purpose__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nx-purpose__note { display: none !important; }
+/* Nico 17 Dec, on "Her path": "I like this, but it has to be more legible." */
+.nx-about__cred { font-weight: 400 !important; color: var(--ink, #2a1d17) !important; -webkit-text-stroke: .35px currentColor; letter-spacing: 0 !important; }
+.nx-about__creds .nx-num { color: var(--terra, #8a3a26) !important; font-weight: 600 !important; font-size: .82rem !important; opacity: 1 !important; }
+.nx-about__creds .nx-kicker { font-weight: 600 !important; opacity: 1 !important; }
+.nx-about__creds .nx-rule { opacity: .55 !important; }
+.nx-about__quote p { color: var(--terra, #7a2f1d) !important; -webkit-text-stroke: .3px currentColor; }
+
+.nx-purpose__n { grid-column: 1; grid-row: 2; }
+.nx-purpose__name { grid-column: 3; grid-row: 2; -webkit-text-stroke: .35px currentColor; color: #fff !important; }
+/* Nico 17 Dec: "synthesize the whole website to an extreme… keeping the human feel… reduce tremendously the amount of letters." */
+.hero__sub, .hero__guide-label,
+.card__where, .card__pull, .card__media figcaption, .card a.link[href^="/experiences/"],
+.pass__note, .finder__note, .menu__label, .mrow__one, .mrow__cta a[href^="/experiences/"],
+.nx-partner__more, .nx-partner__note,
+.nxc__hi, .nx-moments__tag, .nx-moments__hint,
+.nx-kicker, .steps__head .eyebrow, .footer__note { display: none !important; }
+/* Nico 17 Dec on the crooked aerial: "align this properly or find a better picture": the team room, centred */
+.nx-purpose__pan > :not(.mn-corp) { display: none !important; }
+.nx-purpose__pan .mn-corp img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block; }
